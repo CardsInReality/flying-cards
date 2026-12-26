@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flying Cards — Mixed Reality Solitaire by Cards In Reality</title>
+  <meta name="description" content="Classic Solitaire, Reimagined in Your Living Room on Meta Quest 3. Play Flying Cards with true mixed reality passthrough and intuitive hand tracking." />
+
+  <!-- Open Graph / Social Sharing Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Flying Cards — Mixed Reality Solitaire for Meta Quest 3" />
+  <meta property="og:description" content="Classic Solitaire, Reimagined in Your Living Room. True mixed reality passthrough, controller-free hand tracking, and a custom 54-card luxury deck." />
+  <meta property="og:image" content="assets/images/hero-banner-16x9.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Flying Cards — Mixed Reality Solitaire" />
+  <meta name="twitter:description" content="Play floating 3D Solitaire right in your living room on Meta Quest 3. Offline-first and ad-free." />
+  <meta name="twitter:image" content="assets/images/hero-banner-16x9.jpg" />
+
+  <!-- Google Fonts: Cinzel for luxury serif headings, Inter for clean body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#05080f',
+              900: '#080c14',
+              850: '#0b111e',
+              800: '#0f172a',
+              700: '#162238',
+            },
+            gold: {
+              100: '#fcf3cf',
+              200: '#f9e79f',
+              300: '#f5d76e',
+              400: '#e5c158',
+              500: '#d4af37',
+              600: '#aa7c11',
+              700: '#855d0a',
+            },
+            ivory: '#f8f6f0',
+          },
+          fontFamily: {
+            serif: ['Cinzel', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'gold-sm': '0 0 15px rgba(212, 175, 55, 0.18)',
+            'gold-md': '0 0 30px rgba(212, 175, 55, 0.25)',
+            'gold-lg': '0 0 50px rgba(212, 175, 55, 0.3)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #080c14;
+      color: #f8f6f0;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #f5d76e 0%, #d4af37 45%, #aa7c11 85%, #f5d76e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% auto;
+    }
+
+    .border-gold-subtle {
+      border: 1px solid rgba(212, 175, 55, 0.28);
+    }
+
+    .border-gold-glow {
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.12), inset 0 0 20px rgba(212, 175, 55, 0.04);
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.78) 0%, rgba(8, 12, 20, 0.88) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 215, 110, 0.55);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 25px rgba(212, 175, 55, 0.15);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f5d76e 0%, #d4af37 50%, #aa7c11 100%);
+      color: #080c14;
+      font-weight: 700;
+      box-shadow: 0 4px 20px rgba(212, 175, 55, 0.35);
+      transition: all 0.3s ease;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(245, 215, 110, 0.45);
+    }
+
+    .btn-outline-gold {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      color: #f5d76e;
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline-gold:hover {
+      background: rgba(212, 175, 55, 0.15);
+      border-color: #f5d76e;
+      transform: translateY(-2px);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+    }
+
+    .tab-active {
+      background: linear-gradient(135deg, #f5d76e 0%, #d4af37 100%);
+      color: #080c14;
+      border-color: #f5d76e;
+      font-weight: 700;
+    }
+
+    .gold-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.65) 50%, transparent 100%);
+    }
+
+    .frame-ornate {
+      position: relative;
+    }
+    .frame-ornate::before,
+    .frame-ornate::after {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .frame-ornate::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid #f5d76e;
+      border-left: 2px solid #f5d76e;
+      border-top-left-radius: 1rem;
+    }
+    .frame-ornate::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid #f5d76e;
+      border-right: 2px solid #f5d76e;
+      border-bottom-right-radius: 1rem;
+    }
+
+    #goldParticles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-glow {
+      background:
+        radial-gradient(circle at 50% 22%, rgba(212, 175, 55, 0.15) 0%, transparent 55%),
+        radial-gradient(circle at 15% 65%, rgba(15, 23, 42, 0.9) 0%, transparent 60%),
+        radial-gradient(circle at 85% 40%, rgba(170, 124, 17, 0.08) 0%, transparent 50%);
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-gold-500 selection:text-navy-900">
+
+  <!-- Ambient Floating Gold Dust Canvas -->
+  <canvas id="goldParticles" aria-hidden="true"></canvas>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full bg-navy-900/85 backdrop-blur-md border-b border-gold-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Mark -->
+        <a href="#overview" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-lg border border-gold-500/50 bg-navy-800 flex items-center justify-center shadow-gold-sm group-hover:border-gold-300 transition-colors">
+            <svg class="w-6 h-6 text-gold-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C12 2 5 9.2 5 13.5C5 16.5 7.4 18.5 10 18.5C11 18.5 11.7 18.1 12 17.6C12.3 18.1 13 18.5 14 18.5C16.6 18.5 19 16.5 19 13.5C19 9.2 12 2 12 2ZM12 19.5C11.3 20.8 10 21.6 8.5 22H15.5C14 21.6 12.7 20.8 12 19.5Z"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-serif text-sm sm:text-base font-bold tracking-[0.18em] text-gold-gradient uppercase">Cards In Reality</span>
+            <span class="block text-[10px] tracking-[0.25em] text-ivory/60 uppercase">Meta Quest Studio</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium">
+          <a href="#overview" class="text-ivory/80 hover:text-gold-300 transition-colors tracking-wide">Overview</a>
+          <a href="#features" class="text-ivory/80 hover:text-gold-300 transition-colors tracking-wide">Features</a>
+          <a href="#how-to-play" class="text-ivory/80 hover:text-gold-300 transition-colors tracking-wide">How to Play</a>
+          <a href="#media" class="text-ivory/80 hover:text-gold-300 transition-colors tracking-wide">Media &amp; Reel</a>
+          <a href="#press-kit" class="text-ivory/80 hover:text-gold-300 transition-colors tracking-wide">Ad &amp; Press Kit</a>
+          <a href="#privacy" class="text-gold-300 hover:text-gold-200 transition-colors tracking-wide">Privacy Policy</a>
+          <a href="#support" class="text-ivory/80 hover:text-gold-300 transition-colors tracking-wide">Support</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-lg border border-gold-500/30 text-gold-300 hover:bg-navy-800 focus:outline-none">
+          <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-navy-900/95 border-b border-gold-500/20 px-4 pt-2 pb-5 space-y-2">
+      <a href="#overview" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-ivory/90 hover:bg-navy-800 hover:text-gold-300">Overview</a>
+      <a href="#features" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-ivory/90 hover:bg-navy-800 hover:text-gold-300">Features</a>
+      <a href="#how-to-play" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-ivory/90 hover:bg-navy-800 hover:text-gold-300">How to Play</a>
+      <a href="#media" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-ivory/90 hover:bg-navy-800 hover:text-gold-300">Media &amp; Reel</a>
+      <a href="#press-kit" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-ivory/90 hover:bg-navy-800 hover:text-gold-300">Ad &amp; Press Kit</a>
+      <a href="#privacy" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-gold-300 hover:bg-navy-800 font-medium">Privacy Policy</a>
+      <a href="#support" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-ivory/90 hover:bg-navy-800 hover:text-gold-300">Support</a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- HERO SECTION -->
+    <section id="overview" class="hero-glow pt-14 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto text-center">
+        <!-- Subtitle Badge -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-navy-800/80 border border-gold-500/35 shadow-gold-sm mb-8">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold-300 animate-pulse"></span>
+          <span class="font-serif text-xs sm:text-sm tracking-[0.28em] text-gold-300 uppercase">Cards In Reality</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-gold-300 animate-pulse"></span>
+        </div>
+
+        <!-- Main Heading -->
+        <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-[0.12em] text-gold-gradient drop-shadow-[0_4px_24px_rgba(212,175,55,0.28)] mb-6">
+          FLYING CARDS
+        </h1>
+
+        <!-- Tagline -->
+        <p class="max-w-2xl mx-auto text-lg sm:text-xl text-ivory/85 font-light leading-relaxed mb-10">
+          Classic Solitaire, Reimagined in Your Living Room on <span class="text-gold-200 font-medium">Meta Quest 3</span>.
+        </p>
+
+        <!-- Primary & Secondary CTA Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
+          <a href="#horizon-store-link" onclick="showToast('Meta Horizon Store link placeholder — replace with your official store URL when live!'); return false;" class="btn-gold w-full sm:w-auto px-8 py-4 rounded-xl text-sm sm:text-base tracking-wide inline-flex items-center justify-center gap-2.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            View on Meta Horizon Store
+          </a>
+          <a href="#media" class="btn-outline-gold w-full sm:w-auto px-8 py-4 rounded-xl text-sm sm:text-base font-medium tracking-wide inline-flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            Watch Gameplay &amp; Reel
+          </a>
+        </div>
+
+        <!-- Prominent Hero Key Art Container -->
+        <div class="frame-ornate max-w-5xl mx-auto rounded-2xl p-1.5 bg-gradient-to-b from-gold-400/40 via-navy-800 to-gold-600/30 shadow-gold-lg">
+          <div class="relative overflow-hidden rounded-xl bg-navy-950 aspect-video group cursor-pointer" onclick="openLightbox('assets/images/key-art-living-room.jpg', 'Flying Cards — Official Mixed Reality Key Art by Cards In Reality')">
+            <img
+              src="assets/images/key-art-living-room.jpg"
+              alt="Flying Cards Mixed Reality Solitaire key art showing ornate gold and navy cards floating in a living room"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/75 via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-opacity"></div>
+            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs sm:text-sm text-ivory/90">
+              <span class="px-3 py-1 rounded-full bg-navy-900/80 border border-gold-500/35 backdrop-blur-sm">
+                Mixed Reality Passthrough • Hand Tracking • Meta Quest 3
+              </span>
+              <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-navy-900/80 border border-gold-500/35 backdrop-blur-sm text-gold-300">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                Click to Enlarge
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-divider max-w-5xl mx-auto opacity-60"></div>
+
+    <!-- FEATURES SECTION -->
+    <section id="features" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <p class="font-serif text-xs sm:text-sm tracking-[0.25em] text-gold-400 uppercase mb-3">Crafted for Spatial Play</p>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-gold-gradient mb-4">
+            A Timeless Classic, Elevated
+          </h2>
+          <p class="text-ivory/75 text-base sm:text-lg font-light">
+            Designed exclusively for Meta Quest mixed reality so every shuffle, snap, and winning cascade feels tactile and effortless in your own space.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+          <div class="glass-card rounded-2xl p-7 flex flex-col">
+            <div class="w-12 h-12 rounded-xl bg-navy-800 border border-gold-500/40 flex items-center justify-center text-gold-300 mb-6 shadow-gold-sm">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-gold-200 mb-3">True Mixed Reality Passthrough</h3>
+            <p class="text-ivory/75 text-sm leading-relaxed flex-grow">
+              Play seamlessly in your real living room with floating 3D cards that respect your space, lighting, and comfort.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-7 flex flex-col">
+            <div class="w-12 h-12 rounded-xl bg-navy-800 border border-gold-500/40 flex items-center justify-center text-gold-300 mb-6 shadow-gold-sm">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-gold-200 mb-3">Intuitive Hand Tracking</h3>
+            <p class="text-ivory/75 text-sm leading-relaxed flex-grow">
+              Pinch, grab, and fan cards naturally with glowing visual feedback—no controllers required.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-7 flex flex-col">
+            <div class="w-12 h-12 rounded-xl bg-navy-800 border border-gold-500/40 flex items-center justify-center text-gold-300 mb-6 shadow-gold-sm">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-gold-200 mb-3">Custom Luxury 54-Card Deck</h3>
+            <p class="text-ivory/75 text-sm leading-relaxed flex-grow">
+              Ornate navy-and-gold card backs and crisp, readable faces designed specifically for MR clarity.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-7 flex flex-col">
+            <div class="w-12 h-12 rounded-xl bg-navy-800 border border-gold-500/40 flex items-center justify-center text-gold-300 mb-6 shadow-gold-sm">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-gold-200 mb-3">Zero Data Collection</h3>
+            <p class="text-ivory/75 text-sm leading-relaxed flex-grow">
+              Offline-first, distraction-free solitaire with complete respect for your privacy. No ads, no tracking, ever.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-divider max-w-5xl mx-auto opacity-60"></div>
+
+    <!-- HOW IT PLAYS IN YOUR SPACE -->
+    <section id="how-to-play" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <p class="font-serif text-xs sm:text-sm tracking-[0.25em] text-gold-400 uppercase mb-3">Spatial Controls</p>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-gold-gradient mb-4">
+            How It Plays in Your Space
+          </h2>
+          <p class="text-ivory/75 text-base sm:text-lg font-light">
+            Pick up and play in seconds—every gesture feels natural right out of the box on Meta Quest 3.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="glass-card rounded-2xl p-6">
+            <span class="font-serif text-xs tracking-[0.2em] text-gold-400 uppercase">01 • Deal Mode</span>
+            <h3 class="font-serif text-lg font-semibold text-gold-200 mt-2 mb-2">Choose Draw 1 or Draw 3</h3>
+            <p class="text-sm text-ivory/75 leading-relaxed">Select Draw 1 for a relaxed session or Draw 3 for classic challenge right before your first move.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6">
+            <span class="font-serif text-xs tracking-[0.2em] text-gold-400 uppercase">02 • Stock Pile</span>
+            <h3 class="font-serif text-lg font-semibold text-gold-200 mt-2 mb-2">Tap to Draw or Recycle</h3>
+            <p class="text-sm text-ivory/75 leading-relaxed">Reach out and tap the floating deck to flip fresh cards or recycle the waste pile.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6">
+            <span class="font-serif text-xs tracking-[0.2em] text-gold-400 uppercase">03 • Quick Send</span>
+            <h3 class="font-serif text-lg font-semibold text-gold-200 mt-2 mb-2">Tap Legal Cards to Suit Stacks</h3>
+            <p class="text-sm text-ivory/75 leading-relaxed">Tap any eligible card to glide it smoothly up to its matching suit foundation.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6">
+            <span class="font-serif text-xs tracking-[0.2em] text-gold-400 uppercase">04 • Hand Tracking</span>
+            <h3 class="font-serif text-lg font-semibold text-gold-200 mt-2 mb-2">Pinch &amp; Drag Columns</h3>
+            <p class="text-sm text-ivory/75 leading-relaxed">Pinch single cards or full sequences to build alternating-color stacks in mid-air.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6">
+            <span class="font-serif text-xs tracking-[0.2em] text-gold-400 uppercase">05 • Custom Placement</span>
+            <h3 class="font-serif text-lg font-semibold text-gold-200 mt-2 mb-2">Grab MOVE to Position the Board</h3>
+            <p class="text-sm text-ivory/75 leading-relaxed">Anchor the entire solitaire table above your coffee table, desk, or recliner at your ideal height and angle.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6">
+            <span class="font-serif text-xs tracking-[0.2em] text-gold-400 uppercase">06 • Second Chances</span>
+            <h3 class="font-serif text-lg font-semibold text-gold-200 mt-2 mb-2">Free Undo &amp; Mulligan Store</h3>
+            <p class="text-sm text-ivory/75 leading-relaxed">Every game includes a free Undo, with optional Mulligan packs and an Unlimited Mulligans unlock via Meta.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-divider max-w-5xl mx-auto opacity-60"></div>
+
+    <!-- MEDIA & REEL SPOTLIGHT SECTION -->
+    <section id="media" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <p class="font-serif text-xs sm:text-sm tracking-[0.25em] text-gold-400 uppercase mb-3">Video Showcase</p>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-gold-gradient mb-4">
+            See It In Reality
+          </h2>
+          <p class="text-ivory/75 text-base sm:text-lg font-light">
+            Watch the 16:9 gameplay preview alongside the vertical 9:16 social Reel built for TikTok, Instagram Reels, and YouTube Shorts.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- 16:9 Horizontal Gameplay Trailer -->
+          <div class="lg:col-span-8">
+            <div class="frame-ornate rounded-2xl p-1.5 bg-gradient-to-b from-gold-400/50 via-navy-800 to-gold-600/35 shadow-gold-md">
+              <div class="relative rounded-xl overflow-hidden bg-navy-950 aspect-video flex items-center justify-center">
+                <video
+                  id="trailerVideo"
+                  class="w-full h-full object-contain bg-black"
+                  poster="assets/images/hero-banner-16x9.jpg"
+                  playsinline
+                  preload="metadata"
+                >
+                  <source src="assets/videos/video_1.mp4" type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
+
+                <button
+                  id="videoPlayOverlay"
+                  type="button"
+                  aria-label="Play Gameplay Trailer"
+                  class="absolute inset-0 flex flex-col items-center justify-center bg-navy-950/40 hover:bg-navy-950/25 transition-all group cursor-pointer"
+                >
+                  <span class="w-20 h-20 rounded-full bg-gold-500/90 text-navy-950 flex items-center justify-center shadow-gold-lg group-hover:scale-110 transition-transform">
+                    <svg class="w-9 h-9 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </span>
+                  <span class="mt-4 px-4 py-1.5 rounded-full bg-navy-900/85 border border-gold-500/40 font-serif text-xs tracking-[0.2em] text-gold-200 uppercase">
+                    Watch 15s Gameplay Preview (16:9)
+                  </span>
+                </button>
+              </div>
+
+              <!-- Custom Controls Bar -->
+              <div class="bg-navy-900/95 px-4 py-3 rounded-b-xl flex flex-wrap items-center justify-between gap-3 border-t border-gold-500/20">
+                <div class="flex items-center gap-3">
+                  <button id="btnPlayPause" type="button" class="text-gold-300 hover:text-gold-100 p-1.5 rounded-lg hover:bg-navy-800 transition-colors" aria-label="Play or Pause">
+                    <svg id="iconPlay" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    <svg id="iconPause" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                  </button>
+                  <button id="btnMute" type="button" class="text-gold-300 hover:text-gold-100 p-1.5 rounded-lg hover:bg-navy-800 transition-colors" aria-label="Mute or Unmute">
+                    <svg id="iconVolOn" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+                    <svg id="iconVolOff" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/><path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>
+                  </button>
+                  <span id="videoTime" class="text-xs text-ivory/70 font-mono">0:00 / 0:15</span>
+                </div>
+
+                <div class="flex-grow mx-2 max-w-md">
+                  <input id="videoProgress" type="range" min="0" max="100" value="0" aria-label="Video Progress" class="w-full accent-gold-400 cursor-pointer h-1.5 bg-navy-700 rounded-lg" />
+                </div>
+
+                <button id="btnFullscreen" type="button" class="text-gold-300 hover:text-gold-100 p-1.5 rounded-lg hover:bg-navy-800 transition-colors" aria-label="Fullscreen">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+                </button>
+              </div>
+            </div>
+            <p class="text-xs text-ivory/55 mt-3">
+              Trailer file path: <code class="text-gold-300/90">assets/videos/video_1.mp4</code>
+            </p>
+          </div>
+
+          <!-- 9:16 Vertical Reel / TikTok Spotlight -->
+          <div class="lg:col-span-4 flex flex-col items-center">
+            <div class="frame-ornate w-full max-w-[300px] rounded-2xl p-1.5 bg-gradient-to-b from-gold-400/50 via-navy-800 to-gold-600/35 shadow-gold-md">
+              <div class="relative rounded-xl overflow-hidden bg-navy-950 aspect-[9/16] flex items-center justify-center">
+                <video
+                  id="reelVideo"
+                  class="w-full h-full object-cover bg-black"
+                  poster="assets/images/ad-reel-cover-9x16.jpg"
+                  playsinline
+                  loop
+                  preload="metadata"
+                >
+                  <source src="assets/videos/reel_9x16.mp4" type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
+                <button
+                  id="reelPlayOverlay"
+                  type="button"
+                  aria-label="Play Social Reel"
+                  class="absolute inset-0 flex flex-col items-center justify-center bg-navy-950/30 hover:bg-navy-950/15 transition-all group cursor-pointer"
+                >
+                  <span class="w-16 h-16 rounded-full bg-gold-500/90 text-navy-950 flex items-center justify-center shadow-gold-lg group-hover:scale-110 transition-transform">
+                    <svg class="w-8 h-8 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </span>
+                  <span class="mt-3 px-3 py-1 rounded-full bg-navy-900/90 border border-gold-500/40 font-serif text-[10px] tracking-[0.2em] text-gold-200 uppercase">
+                    Play 9:16 Reel
+                  </span>
+                </button>
+              </div>
+            </div>
+            <p class="text-xs text-ivory/55 mt-3 text-center">
+              Reel file path: <code class="text-gold-300/90">assets/videos/reel_9x16.mp4</code>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-divider max-w-5xl mx-auto opacity-60"></div>
+
+    <!-- INTERACTIVE GALLERY & AD / PRESS KIT SECTION -->
+    <section id="press-kit" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <p class="font-serif text-xs sm:text-sm tracking-[0.25em] text-gold-400 uppercase mb-3">Campaign &amp; Gameplay Assets</p>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-gold-gradient mb-4">
+            Ad &amp; Press Kit Gallery
+          </h2>
+          <p class="text-ivory/75 text-base sm:text-lg font-light">
+            Browse official campaign stills, promotional artwork, and real Meta Quest 3 gameplay captures. Click any image to enlarge or copy ready-to-post ad captions.
+          </p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-12" role="tablist">
+          <button type="button" onclick="filterGallery('all', this)" class="gallery-tab tab-active px-5 py-2.5 rounded-full border border-gold-500/40 text-xs sm:text-sm tracking-wide transition-all">
+            All Assets (9)
+          </button>
+          <button type="button" onclick="filterGallery('campaign', this)" class="gallery-tab btn-outline-gold px-5 py-2.5 rounded-full text-xs sm:text-sm tracking-wide">
+            Campaign Stills (4)
+          </button>
+          <button type="button" onclick="filterGallery('gameplay', this)" class="gallery-tab btn-outline-gold px-5 py-2.5 rounded-full text-xs sm:text-sm tracking-wide">
+            Actual Gameplay (3)
+          </button>
+          <button type="button" onclick="filterGallery('keyart', this)" class="gallery-tab btn-outline-gold px-5 py-2.5 rounded-full text-xs sm:text-sm tracking-wide">
+            Promo Key Art (2)
+          </button>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div id="galleryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+
+          <!-- Campaign 1: 1:1 Feed Ad -->
+          <article class="gallery-item glass-card rounded-2xl overflow-hidden flex flex-col" data-category="campaign">
+            <div class="relative aspect-square overflow-hidden bg-navy-950 group cursor-pointer" onclick="openLightbox('assets/images/ad-feed-1x1.jpg', 'Instagram & Facebook Feed Ad (1:1)')">
+              <img src="assets/images/ad-feed-1x1.jpg" alt="Flying Cards 1:1 Feed Ad" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-navy-900/85 border border-gold-400/40 text-[10px] font-semibold tracking-wider text-gold-300 uppercase">Feed Ad • 1:1</span>
+            </div>
+            <div class="p-5 flex flex-col flex-grow">
+              <h3 class="font-serif text-base font-semibold text-gold-200 mb-1.5">Instagram &amp; Facebook Feed</h3>
+              <p class="text-xs text-ivory/70 mb-4 flex-grow">Classic Solitaire, reimagined in your living room. Play Flying Cards with true mixed reality passthrough on Meta Quest 3—view on the Meta Horizon Store.</p>
+              <button type="button" onclick="copyText('Classic Solitaire, reimagined in your living room. Play Flying Cards with true mixed reality passthrough on Meta Quest 3—view on the Meta Horizon Store.', 'Feed Ad caption copied!')" class="btn-outline-gold w-full py-2 rounded-lg text-xs font-semibold">
+                Copy Ad Caption
+              </button>
+            </div>
+          </article>
+
+          <!-- Campaign 2: 4:5 Portrait Ad -->
+          <article class="gallery-item glass-card rounded-2xl overflow-hidden flex flex-col" data-category="campaign">
+            <div class="relative aspect-square overflow-hidden bg-navy-950 group cursor-pointer" onclick="openLightbox('assets/images/ad-portrait-4x5.jpg', 'Instagram & Facebook Portrait Ad (4:5)')">
+              <img src="assets/images/ad-portrait-4x5.jpg" alt="Flying Cards 4:5 Portrait Ad" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-navy-900/85 border border-gold-400/40 text-[10px] font-semibold tracking-wider text-gold-300 uppercase">Portrait Ad • 4:5</span>
+            </div>
+            <div class="p-5 flex flex-col flex-grow">
+              <h3 class="font-serif text-base font-semibold text-gold-200 mb-1.5">No Controllers. Just Play.</h3>
+              <p class="text-xs text-ivory/70 mb-4 flex-grow">No controllers required—pinch, grab, and fan floating 3D cards right above your coffee table with intuitive hand tracking. Find Flying Cards on the Meta Horizon Store.</p>
+              <button type="button" onclick="copyText('No controllers required—pinch, grab, and fan floating 3D cards right above your coffee table with intuitive hand tracking. Find Flying Cards on the Meta Horizon Store.', 'Portrait Ad caption copied!')" class="btn-outline-gold w-full py-2 rounded-lg text-xs font-semibold">
+                Copy Ad Caption
+              </button>
+            </div>
+          </article>
+
+          <!-- Campaign 3: 9:16 Reel / TikTok Cover -->
+          <article class="gallery-item glass-card rounded-2xl overflow-hidden flex flex-col" data-category="campaign">
+            <div class="relative aspect-square overflow-hidden bg-navy-950 group cursor-pointer" onclick="openLightbox('assets/images/ad-reel-cover-9x16.jpg', 'Stories, Reels & TikTok Cover (9:16)')">
+              <img src="assets/images/ad-reel-cover-9x16.jpg" alt="Flying Cards 9:16 Stories and TikTok Cover" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-navy-900/85 border border-gold-400/40 text-[10px] font-semibold tracking-wider text-gold-300 uppercase">Reels / TikTok • 9:16</span>
+            </div>
+            <div class="p-5 flex flex-col flex-grow">
+              <h3 class="font-serif text-base font-semibold text-gold-200 mb-1.5">Solitaire in Mid-Air Cover</h3>
+              <p class="text-xs text-ivory/70 mb-4 flex-grow">Solitaire in mid-air, designed for your own space. Explore Flying Cards by Cards In Reality on the Meta Horizon Store.</p>
+              <button type="button" onclick="copyText('Solitaire in mid-air, designed for your own space. Explore Flying Cards by Cards In Reality on the Meta Horizon Store.', 'Reels / TikTok caption copied!')" class="btn-outline-gold w-full py-2 rounded-lg text-xs font-semibold">
+                Copy Ad Caption
+              </button>
+            </div>
+          </article>
+
+          <!-- Campaign 4: 16:9 Hero Banner -->
+          <article class="gallery-item glass-card rounded-2xl overflow-hidden flex flex-col" data-category="campaign">
+            <div class="relative aspect-video overflow-hidden bg-navy-950 group cursor-pointer" onclick="openLightbox('assets/images/hero-banner-16x9.jpg', 'Website & Meta Store Hero Banner (16:9)')">
+              <img src="assets/images/hero-banner-16x9.jpg" alt="Cards In Reality 16:9 Hero Banner" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-navy-900/85 border border-gold-400/40 text-[10px] font-semibold tracking-wider text-gold-300 uppercase">Store Banner • 16:9</span>
+            </div>
+            <div class="p-5 flex flex-col flex-grow">
+              <h3 class="font-serif text-base font-semibold text-gold-200 mb-1.5">Store &amp; Web Hero Banner</h3>
+              <p class="text-xs text-ivory/70 mb-4 flex-grow">A custom 54-card luxury deck crafted for Meta Quest clarity—offline-first, ad-free, and zero data collection. View Flying Cards on the Meta Horizon Store.</p>
+              <button type="button" onclick="copyText('A custom 54-card luxury deck crafted for Meta Quest clarity—offline-first, ad-free, and zero data collection. View Flying Cards on the Meta Horizon Store.', 'Hero Banner caption copied!')" class="btn-outline-gold w-full py-2 rounded-lg text-xs font-semibold">
+                Copy Ad Caption
+              </button>
+            </div>
+          </article>
+
+          <!-- Gameplay 1: Full Board -->
+          <article class="gallery-item glass-card rounded-2xl overflow-hidden flex flex-col" data-category="gameplay">
+            <div class="relative aspect-video overflow-hidden bg-navy-950 group cursor-pointer" onclick="openLightbox('assets/images/gameplay-full-board.jpg', 'Actual Meta Quest 3 Gameplay — Full Floating Tableau')">
+              <img src="assets/images/gameplay-full-board.jpg" alt="Actual Meta Quest 3 solitaire gameplay board" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-navy-900/85 border border-gold-400/40 text-[10px] font-semibold tracking-wider text-gold-300 uppercase">Live Capture</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-serif text-base font-semibold text-gold-200 mb-1">Full Floating Tableau</h3>
+              <p class="text-xs text-ivory/70">Actual in-headset view showing the 7-column tableau, suit foundations, Draw 1/3 toggle, MOVE bar, and New Deal controls.</p>
+            </div>
+          </article>
+
+          <!-- Gameplay 2: Hand Tracking -->
+          <article class="gallery-item glass-card rounded-2xl overflow-hidden flex flex-col" data-category="gameplay">
+            <div class="relative aspect-video overflow-hidden bg-navy-950 group cursor-pointer" onclick="openLightbox('assets/images/gameplay-hand-tracking.jpg', 'Actual Meta Quest 3 Gameplay — Controller-Free Hand Tracking')">
+              <img src="assets/images/gameplay-hand-tracking.jpg" alt="Actual Meta Quest 3 hand tracking tapping the solitaire deck" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-navy-900/85 border border-gold-400/40 text-[10px] font-semibold tracking-wider text-gold-300 uppercase">Live Capture</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-serif text-base font-semibold text-gold-200 mb-1">Direct Hand Tracking Interaction</h3>
+              <p class="text-xs text-ivory/70">Real passthrough capture showing your hand reaching directly to tap the stock deck and move cards in mid-air.</p>
+            </div>
+          </article>
+
+          <!-- Gameplay 3: Start Menu -->
+          <article class="gallery-item glass-card rounded-2xl overflow-hidden flex flex-col" data-category="gameplay">
+            <div class="relative aspect-video overflow-hidden bg-navy-950 group cursor-pointer" onclick="openLightbox('assets/images/gameplay-start-menu.jpg', 'Actual Meta Quest 3 Gameplay — Flying Cards Start Menu')">
+              <img src="assets/images/gameplay-start-menu.jpg" alt="Flying Cards in-game start menu and quick guide" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-navy-900/85 border border-gold-400/40 text-[10px] font-semibold tracking-wider text-gold-300 uppercase">Live Capture</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-serif text-base font-semibold text-gold-200 mb-1">Clean Welcome &amp; Quick Guide</h3>
+              <p class="text-xs text-ivory/70">Beveled navy-and-gold launch panel that teaches every gesture in five simple lines before you tap Play.</p>
+            </div>
+          </article>
+
+          <!-- Key Art 1: Hand Tracking Promo -->
+          <article class="gallery-item glass-card rounded-2xl overflow-hidden flex flex-col" data-category="keyart">
+            <div class="relative aspect-video overflow-hidden bg-navy-950 group cursor-pointer" onclick="openLightbox('assets/images/hand-tracking-promo.jpg', 'Promo Art — Intuitive Hand Tracking in Your Living Room')">
+              <img src="assets/images/hand-tracking-promo.jpg" alt="Player hand tracking floating Ace of Spades in cozy living room" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-navy-900/85 border border-gold-400/40 text-[10px] font-semibold tracking-wider text-gold-300 uppercase">Key Art</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-serif text-base font-semibold text-gold-200 mb-1">Natural Hand Tracking Showcase</h3>
+              <p class="text-xs text-ivory/70">Pinch and fan floating cards effortlessly right above your coffee table with subtle glowing feedback.</p>
+            </div>
+          </article>
+
+          <!-- Key Art 2: Living Room Swirl -->
+          <article class="gallery-item glass-card rounded-2xl overflow-hidden flex flex-col" data-category="keyart">
+            <div class="relative aspect-video overflow-hidden bg-navy-950 group cursor-pointer" onclick="openLightbox('assets/images/key-art-living-room.jpg', 'Promo Art — Flying Cards Luxury Navy & Gold Deck')">
+              <img src="assets/images/key-art-living-room.jpg" alt="Flying Cards key art swirling in living room" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-navy-900/85 border border-gold-400/40 text-[10px] font-semibold tracking-wider text-gold-300 uppercase">Key Art</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-serif text-base font-semibold text-gold-200 mb-1">Ornate Luxury Deck Aesthetic</h3>
+              <p class="text-xs text-ivory/70">Deep royal navy and metallic gold detailing crafted for crisp VR and mixed reality readability.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-divider max-w-5xl mx-auto opacity-60"></div>
+
+    <!-- META QUEST STORE-COMPLIANT PRIVACY POLICY SECTION -->
+    <section id="privacy" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 scroll-mt-16">
+      <div class="max-w-4xl mx-auto">
+        <div class="frame-ornate glass-card rounded-2xl p-6 sm:p-10 md:p-12 border-gold-glow">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 pb-8 mb-8 border-b border-gold-500/25">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/35 text-gold-300 text-[11px] font-semibold tracking-[0.2em] uppercase mb-3">
+                Meta Horizon Store Compliant
+              </span>
+              <h2 class="font-serif text-2xl sm:text-4xl font-bold text-gold-gradient mb-2">
+                Privacy Policy
+              </h2>
+              <p class="text-sm text-ivory/75 max-w-2xl">
+                This policy explains how Tam-Studios / Cards In Reality handles information in Flying Cards, a mixed-reality solitaire game for Meta Quest.
+              </p>
+              <p class="text-xs text-gold-300/90 mt-2">
+                Effective Date: December 23, 2026
+              </p>
+            </div>
+
+            <button
+              id="copyPolicyBtn"
+              type="button"
+              onclick="copyPrivacyPolicy()"
+              class="btn-outline-gold self-start px-4 py-2.5 rounded-xl text-xs font-semibold tracking-wide inline-flex items-center gap-2 shrink-0"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              Copy Policy Text
+            </button>
+          </div>
+
+          <div id="privacyPolicyText" class="space-y-8 text-sm sm:text-base text-ivory/85 leading-relaxed">
+            <div>
+              <h3 class="font-serif text-lg sm:text-xl font-semibold text-gold-200 mb-3">
+                Information the game uses
+              </h3>
+              <ul class="space-y-4 list-disc pl-5 marker:text-gold-400">
+                <li>
+                  <strong class="text-ivory">Meta account ID and app access.</strong> Flying Cards checks whether the signed-in Meta account is entitled to run the game. It uses the Meta account ID to associate mulligan purchases and balances with the correct player. You do not need to create a separate Tam-Studios account.
+                </li>
+                <li>
+                  <strong class="text-ivory">Meta age group.</strong> Flying Cards uses the age group returned by Meta to decide whether the signed-in player can start a new paid purchase. Only accounts Meta identifies as adults can start paid checkout. If the age group is unknown or unavailable, paid checkout stays disabled and regular gameplay remains available. The game uses the age group during the session and does not ask for your date of birth. It does not save it.
+                </li>
+                <li>
+                  <strong class="text-ivory">Purchases and unlocks.</strong> When purchases are available, Meta handles checkout. Flying Cards uses purchase information from Meta to grant the 10 Mulligans pack, verify or restore the Unlimited Mulligans unlock, and prevent the same purchase from being granted twice. The game does not receive your payment card details.
+                </li>
+                <li>
+                  <strong class="text-ivory">Gameplay statistics.</strong> Flying Cards saves your total wins and current win streak on your headset.
+                </li>
+                <li>
+                  <strong class="text-ivory">Tracking and passthrough.</strong> Flying Cards uses headset tracking and hand or controller input so you can view and interact with the cards. When passthrough is active, your surroundings are visible through the Quest headset. Flying Cards does not record or upload passthrough images or hand-tracking data.
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="font-serif text-lg sm:text-xl font-semibold text-gold-200 mb-3">
+                Where information is stored and how long it is kept
+              </h3>
+              <div class="space-y-4">
+                <p>
+                  Flying Cards stores gameplay statistics and a purchase record in its local app data on your headset. The purchase record can include your Meta account ID, purchase identifiers, remaining mulligan credits, and whether Unlimited Mulligans is owned. These records remain in local app data until that data is cleared. The game does not upload these local records to a Tam-Studios server.
+                </p>
+                <p>
+                  Meta processes account, entitlement, age-group, and transaction information as part of operating the Quest platform and Meta checkout. Meta handles its own records under its Supplemental Meta Platforms Technologies Privacy Policy.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="font-serif text-lg sm:text-xl font-semibold text-gold-200 mb-3">
+                Advertising and sharing
+              </h3>
+              <p>
+                Tam-Studios does not sell information collected by Flying Cards or use it for targeted advertising. Flying Cards does not display third-party ads. The game communicates with Meta to verify app access, check age eligibility, and process or restore purchases.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="font-serif text-lg sm:text-xl font-semibold text-gold-200 mb-3">
+                Your choices and deletion requests
+              </h3>
+              <div class="space-y-4">
+                <p>
+                  You can request help accessing or deleting information related to Flying Cards by emailing <span class="text-gold-200">CardsInReality@yahoo.com</span>. Please do not send passwords or payment card details.
+                </p>
+                <p>
+                  Clearing Flying Cards' local app data removes locally saved wins, streaks, and purchase records. This can remove unused consumable mulligan credits stored on the headset. Clearing local data does not remove transactions from your Meta account. An eligible Unlimited Mulligans purchase can be restored through Meta on the same account. For deletion of information held by Meta or questions about Meta account data, use Meta's privacy controls or contact Meta.
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-gold-500/20">
+              <h3 class="font-serif text-lg sm:text-xl font-semibold text-gold-200 mb-3">
+                Changes to this policy
+              </h3>
+              <p>
+                If we change how Flying Cards handles information, we will update this policy and its effective date.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUPPORT SECTION -->
+    <section id="support" class="pb-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <div class="glass-card rounded-2xl p-8 sm:p-10 text-center">
+          <p class="font-serif text-xs tracking-[0.25em] text-gold-400 uppercase mb-2">Player Support</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-gold-gradient mb-3">Need Assistance?</h2>
+          <p class="text-ivory/75 text-sm sm:text-base max-w-xl mx-auto mb-6">
+            Have feedback, found a bug, or have a question about Flying Cards on Meta Quest? Reach out directly to Cards In Reality.
+          </p>
+          <a href="mailto:CardsInReality@yahoo.com" class="btn-outline-gold inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            CardsInReality@yahoo.com
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 border-t border-gold-500/20 bg-navy-950/95">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left">
+          <p class="font-serif text-sm tracking-[0.2em] text-gold-300 uppercase mb-1">Cards In Reality</p>
+          <p class="text-xs text-ivory/60">
+            &copy; 2026 Cards In Reality. All rights reserved. Flying Cards is a mixed reality experience for Meta Quest.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm text-ivory/75">
+          <a href="#overview" class="hover:text-gold-300 transition-colors">Home</a>
+          <a href="#features" class="hover:text-gold-300 transition-colors">Features</a>
+          <a href="#media" class="hover:text-gold-300 transition-colors">Media &amp; Reel</a>
+          <a href="#press-kit" class="hover:text-gold-300 transition-colors">Ad Kit</a>
+          <a href="#privacy" class="hover:text-gold-300 transition-colors">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/92 backdrop-blur-md p-4" onclick="closeLightbox(event)">
+    <div class="relative max-w-5xl w-full" onclick="event.stopPropagation()">
+      <button
+        type="button"
+        onclick="closeLightbox()"
+        aria-label="Close Image Preview"
+        class="absolute -top-12 right-0 text-gold-300 hover:text-gold-100 p-2 rounded-full bg-navy-800/80 border border-gold-500/40 transition-colors"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="rounded-2xl overflow-hidden border border-gold-500/50 shadow-gold-lg bg-navy-900">
+        <img id="lightboxImg" src="" alt="Enlarged preview" class="w-full max-h-[80vh] object-contain bg-black" />
+        <p id="lightboxCaption" class="px-5 py-3 text-center text-sm text-gold-200 font-serif tracking-wide"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
+    <div class="px-5 py-3 rounded-xl bg-navy-800 border border-gold-400/60 text-gold-100 text-xs sm:text-sm font-medium shadow-gold-md flex items-center gap-2">
+      <svg class="w-4 h-4 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toastMsg">Copied!</span>
+    </div>
+  </div>
+
+  <script>
+    // 1. Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', !isHidden);
+      menuIconClose.classList.toggle('hidden', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // 2. Floating Gold Dust Particles
+    (function initGoldParticles() {
+      const canvas = document.getElementById('goldParticles');
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+      const particles = [];
+      const particleCount = Math.min(55, Math.floor((width * height) / 28000));
+
+      function createParticle() {
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.9 + 0.5,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -(Math.random() * 0.35 + 0.1),
+          alpha: Math.random() * 0.55 + 0.15,
+          pulse: Math.random() * Math.PI * 2,
+        };
+      }
+
+      for (let i = 0; i < particleCount; i++) particles.push(createParticle());
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.pulse += 0.02;
+          if (p.y < -10) { p.y = height + 10; p.x = Math.random() * width; }
+          if (p.x < -10) p.x = width + 10;
+          if (p.x > width + 10) p.x = -10;
+          const currentAlpha = Math.max(0.05, p.alpha + Math.sin(p.pulse) * 0.15);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(245, 215, 110, ${currentAlpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+      animate();
+    })();
+
+    // 3. Horizontal Trailer Controls
+    const video = document.getElementById('trailerVideo');
+    const playOverlay = document.getElementById('videoPlayOverlay');
+    const btnPlayPause = document.getElementById('btnPlayPause');
+    const iconPlay = document.getElementById('iconPlay');
+    const iconPause = document.getElementById('iconPause');
+    const btnMute = document.getElementById('btnMute');
+    const iconVolOn = document.getElementById('iconVolOn');
+    const iconVolOff = document.getElementById('iconVolOff');
+    const videoProgress = document.getElementById('videoProgress');
+    const videoTime = document.getElementById('videoTime');
+    const btnFullscreen = document.getElementById('btnFullscreen');
+
+    function formatTime(sec) {
+      if (isNaN(sec)) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s.toString().padStart(2, '0')}`;
+    }
+
+    function togglePlay() {
+      if (video.paused || video.ended) {
+        video.play().catch(() => {
+          showToast('Add assets/videos/video_1.mp4 to play your 15s gameplay trailer.');
+        });
+      } else {
+        video.pause();
+      }
+    }
+
+    playOverlay.addEventListener('click', togglePlay);
+    btnPlayPause.addEventListener('click', togglePlay);
+    video.addEventListener('click', togglePlay);
+    video.addEventListener('play', () => {
+      playOverlay.classList.add('hidden');
+      iconPlay.classList.add('hidden');
+      iconPause.classList.remove('hidden');
+    });
+    video.addEventListener('pause', () => {
+      iconPlay.classList.remove('hidden');
+      iconPause.classList.add('hidden');
+    });
+    video.addEventListener('ended', () => {
+      playOverlay.classList.remove('hidden');
+      iconPlay.classList.remove('hidden');
+      iconPause.classList.add('hidden');
+    });
+    video.addEventListener('timeupdate', () => {
+      const duration = video.duration || 15;
+      videoProgress.value = (video.currentTime / duration) * 100;
+      videoTime.textContent = `${formatTime(video.currentTime)} / ${formatTime(duration)}`;
+    });
+    videoProgress.addEventListener('input', () => {
+      const duration = video.duration || 15;
+      video.currentTime = (videoProgress.value / 100) * duration;
+    });
+    btnMute.addEventListener('click', () => {
+      video.muted = !video.muted;
+      iconVolOn.classList.toggle('hidden', video.muted);
+      iconVolOff.classList.toggle('hidden', !video.muted);
+    });
+    btnFullscreen.addEventListener('click', () => {
+      if (video.requestFullscreen) video.requestFullscreen();
+      else if (video.webkitRequestFullscreen) video.webkitRequestFullscreen();
+    });
+
+    // 4. Vertical 9:16 Reel Controls
+    const reelVideo = document.getElementById('reelVideo');
+    const reelPlayOverlay = document.getElementById('reelPlayOverlay');
+
+    function toggleReel() {
+      if (reelVideo.paused || reelVideo.ended) {
+        reelVideo.play().catch(() => {
+          showToast('Save the generated Reel as assets/videos/reel_9x16.mp4 to play it here.');
+        });
+      } else {
+        reelVideo.pause();
+      }
+    }
+    reelPlayOverlay.addEventListener('click', toggleReel);
+    reelVideo.addEventListener('click', toggleReel);
+    reelVideo.addEventListener('play', () => reelPlayOverlay.classList.add('hidden'));
+    reelVideo.addEventListener('pause', () => reelPlayOverlay.classList.remove('hidden'));
+
+    // 5. Gallery Filter
+    function filterGallery(category, btnEl) {
+      document.querySelectorAll('.gallery-tab').forEach(btn => {
+        btn.classList.remove('tab-active');
+        btn.classList.add('btn-outline-gold');
+      });
+      btnEl.classList.add('tab-active');
+      btnEl.classList.remove('btn-outline-gold');
+
+      document.querySelectorAll('.gallery-item').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // 6. Lightbox Modal
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    function openLightbox(src, caption) {
+      lightboxImg.src = src;
+      lightboxCaption.textContent = caption || '';
+      lightboxModal.classList.remove('hidden');
+      lightboxModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightboxModal.classList.contains('hidden')) closeLightbox();
+    });
+
+    // 7. Copy Helpers
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(successMsg || 'Copied!'))
+          .catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.left = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'Copied!');
+      } catch (err) {
+        showToast('Unable to copy automatically.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyPrivacyPolicy() {
+      const policyEl = document.getElementById('privacyPolicyText');
+      const headerText = 'Privacy Policy\nThis policy explains how Tam-Studios / Cards In Reality handles information in Flying Cards, a mixed-reality solitaire game for Meta Quest.\nEffective Date: December 23, 2026\n\n';
+      copyText(headerText + policyEl.innerText, 'Privacy Policy text copied to clipboard!');
+    }
+
+    // 8. Toast Helper
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      toastMsg.textContent = message;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 3200);
+    }
+  </script>
+</body>
+</html>
